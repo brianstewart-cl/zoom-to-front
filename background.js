@@ -1,13 +1,26 @@
-const launchedTabs = new Set();
+const HOST = "zoom_app_launcher";
+const fallbackTabs = new Set();
 
-chrome.runtime.onMessage.addListener((message, sender) => {
-  if (message === "launched" && sender.tab) launchedTabs.add(sender.tab.id);
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (!message?.launch || !sender.tab) return;
+  const tabId = sender.tab.id;
+  chrome.runtime
+    .sendNativeMessage(HOST, { url: message.launch })
+    .then((reply) => {
+      if (!reply?.ok) throw new Error("helper refused the link");
+      chrome.tabs.remove(tabId);
+    })
+    .catch(() => {
+      fallbackTabs.add(tabId);
+      sendResponse({ fallback: true });
+    });
+  return true;
 });
 
-// WINDOW_ID_NONE means Chrome as a whole lost focus, such as to the Zoom app.
-// Chrome's own "Open zoom.us.app?" prompt sits inside the window, so it doesn't count.
+// Without the helper, Chrome opens Zoom itself. WINDOW_ID_NONE means Chrome as a whole
+// lost focus, such as to Zoom; Chrome's own "Open zoom.us.app?" prompt doesn't count.
 chrome.windows.onFocusChanged.addListener((windowId) => {
   if (windowId !== chrome.windows.WINDOW_ID_NONE) return;
-  for (const tabId of launchedTabs) chrome.tabs.remove(tabId).catch(() => {});
-  launchedTabs.clear();
+  for (const tabId of fallbackTabs) chrome.tabs.remove(tabId).catch(() => {});
+  fallbackTabs.clear();
 });

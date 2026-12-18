@@ -1,14 +1,25 @@
 {
   "manifest_version": 3,
   "name": "Zoom App Launcher",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Opens Zoom meeting links in the Zoom app and closes the leftover tab.",
-  "background": { "service_worker": "background.js" },
+  "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
-      "matches": ["https://zoom.us/j/*", "https://*.zoom.us/j/*"],
-      "js": ["zoom-url.js", "launch.js"],
+      "matches": [
+        "https://zoom.us/j/*",
+        "https://*.zoom.us/j/*"
+      ],
+      "js": [
+        "zoom-url.js",
+        "launch.js"
+      ],
       "run_at": "document_start"
     }
+  ],
+  "permissions": [
+    "nativeMessaging"
   ]
 }
