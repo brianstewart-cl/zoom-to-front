@@ -1,4 +1,4 @@
-const HOST = "zoom_app_launcher";
+const HOST = "zoom_to_front";
 const fallbackTabs = new Set();
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {

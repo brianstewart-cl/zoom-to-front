@@ -3,7 +3,7 @@ import json
 import struct
 import unittest
 
-from zoom_app_launcher_host import commands_for, run
+from zoom_to_front_host import commands_for, run
 
 
 class CommandsFor(unittest.TestCase):

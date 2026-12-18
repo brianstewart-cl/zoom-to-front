@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Zoom App Launcher",
+  "name": "Zoom to Front",
   "version": "0.2.0",
   "description": "Opens Zoom meeting links in the Zoom app and closes the leftover tab.",
   "background": {
