@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Zoom to Front",
   "version": "0.2.0",
-  "description": "Opens Zoom meeting links in the Zoom app and closes the leftover tab.",
+  "description": "Opens Zoom meeting links in the Zoom app and brings Zoom to the front.",
   "background": {
     "service_worker": "background.js"
   },

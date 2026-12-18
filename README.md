@@ -1,6 +1,6 @@
 # Zoom to Front
 
-A Chrome extension that opens Zoom meeting links (`zoom.us/j/...`) straight in the Zoom app, skipping the "Join meeting" page, brings Zoom to the front, and closes the tab.
+A Chrome extension that opens Zoom meeting links (`zoom.us/j/...`) straight in the Zoom app, skipping the "Join meeting" page, and brings Zoom to the front. The tab stays open, so you can see which link it opened.
 
 ## Install
 
