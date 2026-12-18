@@ -1,6 +1,6 @@
 # Zoom App Launcher
 
-A Chrome extension that opens Zoom meeting links (`zoom.us/j/...`) straight in the Zoom app, skipping the "Join meeting" page, and closes the tab once Zoom comes to the front.
+A Chrome extension that opens Zoom meeting links (`zoom.us/j/...`) straight in the Zoom app, skipping the "Join meeting" page, and closes the tab once Zoom comes to the front (once Chrome loses focus).
 
 ## Install
 
