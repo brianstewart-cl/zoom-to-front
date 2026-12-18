@@ -1,0 +1,39 @@
+sequenceDiagram
+    actor User
+    participant Tab as Chrome tab (content script)
+    participant Worker as Extension background worker
+    participant Helper as Native helper
+    participant macOS as macOS (open, osascript)
+    participant Zoom as Zoom app
+
+    User->>Tab: Clicks a zoom.us link (often in Slack, which opens it in Chrome)
+
+    alt Not a meeting link (path is not /j/ followed by digits)
+        Note over Tab: Left alone, the page loads as normal
+    else Meeting link such as zoom.us/j/123456789?pwd=abc
+        Tab->>Tab: At document start, build zoommtg://host/join?action=join&confno=...&pwd=...
+        Tab->>Worker: sendMessage launch: zoommtg URL
+        Worker->>Helper: sendNativeMessage to zoom_to_front with the URL (Chrome starts the helper)
+
+        alt Helper runs and accepts the URL
+            Helper->>Helper: Check the URL starts with zoommtg://
+            Helper->>macOS: /usr/bin/open with the zoommtg URL
+            macOS->>Zoom: Start Zoom if needed and hand it the join link
+            Helper->>macOS: /usr/bin/osascript: tell application id us.zoom.xos to activate
+            macOS->>Zoom: Bring Zoom to the front
+            Helper-->>Worker: ok: true
+            Worker-->>Tab: fallback: false
+        else Helper unavailable, fails, or replies ok: false
+            Helper--xWorker: Error, or ok: false
+            Worker-->>Tab: fallback: true
+            Tab->>Tab: Navigate the page to the zoommtg URL
+            opt Chrome has not been told to always allow
+                Tab->>User: Prompt: Open zoom.us.app?
+                User->>Tab: Open
+            end
+            Tab->>macOS: Chrome asks macOS to open the zoommtg URL
+            macOS->>Zoom: Start Zoom if needed and hand it the join link
+            Note over Zoom: May not come to the front if it was already running
+        end
+        Note over Tab: The tab stays open either way
+    end

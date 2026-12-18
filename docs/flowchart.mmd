@@ -1,0 +1,15 @@
+flowchart TD
+    click_link([You click a web link that is meant for a desktop app])
+    is_app_link{Does the page address match the kind the app can open?}
+    normal([The web page loads as normal])
+    rewrite[A browser extension rewrites the web link as the app's own link]
+    helper_ok{Can a small helper program outside the browser take the link?}
+    helper([The helper opens the link in the app and brings the app to the front])
+    browser_opens([The browser opens the app link itself, asking permission if it needs to])
+
+    click_link --> is_app_link
+    is_app_link -- No --> normal
+    is_app_link -- Yes --> rewrite
+    rewrite --> helper_ok
+    helper_ok -- Yes --> helper
+    helper_ok -- No: fallback --> browser_opens
