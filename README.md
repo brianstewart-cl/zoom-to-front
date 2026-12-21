@@ -4,11 +4,13 @@ Click a Zoom meeting link and Zoom comes to the front, ready to join.
 
 ## The problem
 
-Your important meeting is about to start. You click the Zoom link, but nothing happens. What? Zoom has silently opened the pre-meeting window for your meeting--but it's hidden away _behind_ all of your open, fullscreened apps.
+Your important meeting is about to start. You click the Zoom link.
 
-When you click an app link, you expect the app to come to the front--especially if your meeting is about to start! `Zoom-to-front` makes Zoom do that, the way we all expect applications to behave.
+First, a browser tab opens and asks whether you want to join from the app or the browser. The app, obviously. You click again.
 
-In Zoom's case, when you click a link, it also opens a new browser tab, asking whether you want to open in the app or with the browser. This utility obviates that extra step, always opening in the app.
+Then... nothing happens. What? Zoom _has_ opened the pre-meeting window for your meeting. It's just hidden away _behind_ everything else you have open, and now you're hunting for it while the meeting starts without you.
+
+When you click a link to an app, you expect that app to come to the front. Especially when your meeting is about to start!
 
 ## What it does
 
