@@ -7,14 +7,14 @@ Click a Zoom meeting link and Zoom comes to the front, ready to join.
 When you click a link, you expect the app it opens to come to the front. That matters most for a meeting that is about to start, or already has. Zoom links in Chrome fall short twice:
 
 - **An extra page.** The link opens a zoom.us join page in a new tab, and you click again there before the Zoom app does anything.
-- **A hidden window.** If Zoom is already running, its video preview window (the "pre-join" window where you check your camera and click Join) opens behind whatever app is in front. You have to go looking for it.
+- **A hidden window.** Zoom's pre-meeting window, where you check your camera and click Join, opens behind whatever app is in front. It does this whether or not Zoom was already running. You have to go looking for it.
 
 ## What it does
 
 Zoom to Front is a Chrome extension for macOS. With it, clicking a meeting link (`zoom.us/j/...`) does two things at once:
 
 - **Skips the join page.** The link goes straight to the Zoom app, with no second click.
-- **Brings Zoom to the front.** The video preview window appears on top of your other apps. If you have the preview turned off in Zoom, the meeting window does.
+- **Brings Zoom to the front.** The pre-meeting window appears on top of your other apps. If you have it turned off in Zoom, the meeting window does.
 
 The join page's tab stays open, so you can see which link was opened. You can [change that](#options).
 
@@ -39,7 +39,7 @@ Step 3 registers a small helper with Chrome. The helper is what brings Zoom to t
 The extension still works if you skip step 3, with two differences:
 
 - Chrome asks before opening Zoom. The first time, tick **Always allow** and click **Open**.
-- Zoom may stay behind other apps if it was already running.
+- Zoom may stay behind other apps.
 
 ## Options
 
