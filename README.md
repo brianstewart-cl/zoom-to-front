@@ -16,7 +16,7 @@ When you click a link to an app, you expect that app to come to the front. Espec
 
 Zoom to Front is a Chrome extension for macOS that fixes both steps. Click a meeting link (`zoom.us/j/...`) and:
 
-- **No second click.** The link opens straight in the Zoom app. The browser tab still appears (optionally), but you don't need to click anything in it.
+- **No second click.** The link opens straight in the Zoom app. The browser tab still appears ([optionally](#options)), but you don't need to click anything in it.
 - **Zoom comes to the front.** The pre-meeting window appears on top of everything else, ready for you to join. If you've turned that window off in Zoom, the meeting itself comes to the front.
 
 ## Requirements
