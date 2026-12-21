@@ -1,5 +1,5 @@
 #!/bin/sh
-# Undoes install-host.sh: removes Chrome's registration and the launcher.
+# Undoes install.sh: removes Chrome's registration and the launcher.
 # Leaves the extension and this folder alone. Safe to run more than once.
 set -eu
 dir=$(cd "$(dirname "$0")" && pwd -P)

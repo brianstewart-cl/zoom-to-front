@@ -19,7 +19,7 @@ fi
 launcher="$dir/host/zoom_to_front_launcher"
 cat > "$launcher" <<SH
 #!/bin/sh
-# Written by install-host.sh; rerun it if this Python moves or is removed.
+# Written by install.sh; rerun it if this Python moves or is removed.
 exec "$python" "$dir/host/zoom_to_front_host.py" "\$@"
 SH
 chmod +x "$launcher"
