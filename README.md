@@ -12,6 +12,12 @@ Requires macOS and Python 3.
 
 Without the helper, the extension still opens Zoom through Chrome: the first time, tick **Always allow** and click **Open**. Zoom then may not come to the front if it was already running.
 
+## Uninstall
+
+1. Run `./uninstall-host.sh`. It removes the helper's registration with Chrome and the launcher that the install wrote.
+2. In `chrome://extensions`, click **Remove** on the extension's card.
+3. Optionally, delete this folder.
+
 ## Test
 
 ```sh
