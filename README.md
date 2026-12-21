@@ -14,12 +14,12 @@ When you click a link to an app, you expect that app to come to the front. Espec
 
 ## What it does
 
-Zoom to Front is a Chrome extension for macOS. With it, clicking a meeting link (`zoom.us/j/...`) does two things at once:
+Zoom to Front is a Chrome extension for macOS that fixes both steps. Click a meeting link (`zoom.us/j/...`) and:
 
-- **Skips the join page.** The link goes straight to the Zoom app, with no second click.
-- **Brings Zoom to the front.** The pre-meeting window appears on top of your other apps. If you have it turned off in Zoom, the meeting window does.
+- **No second click.** The link opens straight in the Zoom app. The browser tab still appears, but you don't need to click anything in it.
+- **Zoom comes to the front.** The pre-meeting window appears on top of everything else, ready for you to join. If you've turned that window off in Zoom, the meeting itself comes to the front.
 
-The join page's tab stays open, so you can see which link was opened. You can [change that](#options).
+The browser tab stays open afterwards, so you can see which link was opened. If you'd rather it closed itself, there's an [option](#options) for that.
 
 ## Requirements
 
