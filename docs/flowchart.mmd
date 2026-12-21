@@ -4,8 +4,11 @@ flowchart TD
     normal([The web page loads as normal])
     rewrite[A browser extension rewrites the web link as the app's own link]
     helper_ok{Can a small helper program outside the browser take the link?}
-    helper([The helper opens the link in the app and brings the app to the front])
-    browser_opens([The browser opens the app link itself, asking permission if it needs to])
+    helper[The helper opens the link in the app and brings the app to the front]
+    browser_opens[The browser opens the app link itself, asking permission if it needs to]
+    close_tab{Is the close-the-tab option on?}
+    tab_closes([The tab closes once the app has the link])
+    tab_stays([The tab stays open])
 
     click_link --> is_app_link
     is_app_link -- No --> normal
@@ -13,3 +16,7 @@ flowchart TD
     rewrite --> helper_ok
     helper_ok -- Yes --> helper
     helper_ok -- No: fallback --> browser_opens
+    helper --> close_tab
+    browser_opens --> close_tab
+    close_tab -- Yes --> tab_closes
+    close_tab -- No --> tab_stays

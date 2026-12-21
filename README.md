@@ -2,6 +2,8 @@
 
 A Chrome extension that opens Zoom meeting links (`zoom.us/j/...`) straight in the Zoom app, skipping the "Join meeting" page, and brings Zoom to the front. The tab stays open, so you can see which link it opened.
 
+To close the tab once Zoom opens instead, tick **Close the tab after Zoom opens** in the extension's options: right-click its icon and choose **Options**, or click **Details** on its card in `chrome://extensions` and then **Extension options**.
+
 Requires macOS and Python 3.
 
 ## Install

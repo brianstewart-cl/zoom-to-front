@@ -23,6 +23,9 @@ sequenceDiagram
             macOS->>Zoom: Bring Zoom to the front
             Helper-->>Worker: ok: true
             Worker-->>Tab: fallback: false
+            opt Close the tab option is on
+                Worker->>Tab: Close the tab
+            end
         else Helper unavailable, fails, or replies ok: false
             Helper--xWorker: Error, or ok: false
             Worker-->>Tab: fallback: true
@@ -34,6 +37,9 @@ sequenceDiagram
             Tab->>macOS: Chrome asks macOS to open the zoommtg URL
             macOS->>Zoom: Start Zoom if needed and hand it the join link
             Note over Zoom: May not come to the front if it was already running
+            opt Close the tab option is on
+                Worker->>Tab: Close the tab once Chrome loses focus
+            end
         end
-        Note over Tab: The tab stays open either way
+        Note over Tab: Otherwise the tab stays open
     end
