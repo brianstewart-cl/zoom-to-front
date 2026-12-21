@@ -24,3 +24,7 @@ Without the helper, the extension still opens Zoom through Chrome: the first tim
 node --test
 cd host && python3 -m unittest
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
